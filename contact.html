@@ -354,7 +354,7 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 
 <section class="pagehead"><div class="wrap">
 <h1>Contact AmpLink.</h1>
-<p>Facilities can send a bill or authorize utility data for a free check. CSPs, battery manufacturers and partners can send a note. We reply within one business day, and bill screenings take up to three.</p>
+<p>Facilities can send a bill or authorize utility data for a free screening. CSPs, battery manufacturers and partners can send a note. We reply within one business day, and bill screenings take up to three.</p>
 </div></section>
 
 <section class="sec"><div class="wrap side">
@@ -391,7 +391,7 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 </div>
 </div>
 <div class="fac" id="m-up">
-<span class="lbl" id="flabel">Your electric bill, for a free check (optional)</span>
+<span class="lbl" id="flabel">Your electric bill, for a free screening (optional)</span>
 <div class="drop" id="drop">
 <input id="file" name="bill" type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,application/pdf,image/*" multiple aria-labelledby="flabel" aria-describedby="fhelp">
 <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
@@ -407,7 +407,7 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 </div>
 <div class="fac" id="consents">
 <p style="margin:0"><label style="font-weight:400"><input type="checkbox" id="consent" name="consent"> <span id="consentTxt">I&rsquo;m authorized to share this bill, and AmpLink won&rsquo;t pass it to anyone without my written permission.</span></label></p>
-<p style="margin:16px 0 0"><label style="font-weight:400"><input type="checkbox" id="dataConsent" name="dataConsent"> <span id="dataTxt">I agree to the Data terms for this facility: AmpLink may use anonymized figures from my data, with my name, company, address and account number removed, in benchmarks it may sell. This is a condition of the free check.</span> <a href="privacy.html#anonymous-data" target="_blank" rel="noopener">Data terms</a></label></p>
+<p style="margin:16px 0 0"><label style="font-weight:400"><input type="checkbox" id="dataConsent" name="dataConsent"> <span id="dataTxt">I agree to the Data terms for this facility: AmpLink may use anonymized figures from my data, with my name, company, address and account number removed, in benchmarks it may sell. This is a condition of the free screening.</span> <a href="privacy.html#anonymous-data" target="_blank" rel="noopener">Data terms</a></label></p>
 </div>
 <div id="cst" class="status" role="status" hidden></div>
 <div><button class="btn" type="submit" id="send">Send message</button></div>
@@ -457,7 +457,7 @@ var FAC='Business / facility owner',MAXN=5,MAXB=10*1024*1024,MAXT=25*1024*1024;
 var form=$('cf'),sel=$('type'),fin=$('file'),fl=$('flist'),st=$('cst'),dz=$('drop');
 var facEls=document.querySelectorAll('.fac'),othEls=document.querySelectorAll('.oth');
 var UP_TXT='I’m authorized to share this bill, and AmpLink won’t pass it to anyone without my written permission.';
-var DATA_REQ='I agree to the Data terms for this facility: AmpLink may use anonymized figures from my data, with my name, company, address and account number removed, in benchmarks it may sell. This is a condition of the free check.';
+var DATA_REQ='I agree to the Data terms for this facility: AmpLink may use anonymized figures from my data, with my name, company, address and account number removed, in benchmarks it may sell. This is a condition of the free screening.';
 var DATA_OPT='Optional: AmpLink may use anonymized figures from my data, with my name, company, address and account number removed, in benchmarks it may sell. I confirm I can agree for this facility.';
 var UT_TXT='I’m authorized to request this facility’s usage data from its utility, and AmpLink won’t pass it to anyone without my written permission.';
 function isFac(){return sel.value===FAC}
@@ -528,11 +528,11 @@ form.addEventListener('submit',function(e){
   if(ut){
     if(!f['utility'].value.trim()){say('Enter your electric utility so we send the right authorization link.','bad');return;}
     if(!$('consent').checked){say('Check the box to confirm you can authorize access to this data.','bad');return;}
-    if(!study()&&!$('dataConsent').checked){say('To get the free check, agree to the Data terms. Or choose a feasibility study, where they are optional.','bad');return;}
+    if(!study()&&!$('dataConsent').checked){say('To get the free screening, agree to the Data terms. Or choose a feasibility study, where they are optional.','bad');return;}
   }else if(hasFiles){
     var m=check();if(m){say(m,'bad');return;}
     if(!$('consent').checked){say('Check the box to confirm you can share this bill.','bad');return;}
-    if(!study()&&!$('dataConsent').checked){say('To get the free check, agree to the Data terms. Or choose a feasibility study, where they are optional.','bad');return;}
+    if(!study()&&!$('dataConsent').checked){say('To get the free screening, agree to the Data terms. Or choose a feasibility study, where they are optional.','bad');return;}
   }else if(!f['message'].value.trim()){say(fac?'Attach a bill, choose utility data access, or write us a message.':'Write us a message.','bad');return;}
   if(!ENDPOINT){say('Sending is not available right now. Please try again later.','bad');return;}
   var btn=$('send');btn.disabled=true;btn.textContent='Sending...';
