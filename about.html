@@ -353,7 +353,11 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 #compare,#who-pays-us,#after-you-sign,#background{padding:64px 0}
 #who-pays-us,#after-you-sign,#background{border-top:1px solid #222826}
 #compare .lede,#who-pays-us .lead,#after-you-sign .lede{font-size:19px;line-height:1.55;color:#A5AEAA;max-width:62ch;margin:0 0 32px}
-#after-you-sign .lede{margin:0}
+#after-you-sign .two{display:grid;gap:28px 72px;align-items:start}
+@media(min-width:900px){#after-you-sign .two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.vhead{margin:0 0 12px;color:#EDEFEE;font-weight:600}
+.vlist{margin:0 0 18px;padding-left:1.1em;color:#C9D0CC;display:grid;gap:8px}
+.vlist li::marker{color:#A592FF}
 #background .ab .two{border-top:0;padding-top:0}
 #background .btnrow{margin-top:44px!important}
 </style>
@@ -401,7 +405,7 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 
 </div>
 </div></section>
-<section class="sec" id="after-you-sign"><div class="wrap"><h2 class="title">We stay involved.</h2><p class="lede" style="max-width:68ch">Each year we check whether your battery delivered the savings in your contract, whether demand response payments match what was promised, and whether tariff changes or other sites you own open new options. We do not re-run the bidding against a provider you have signed with while your contract is in force. Where a program pays ongoing revenue, our pay from the CSP may include a share of it. We tell you before you sign.</p></div></section>
+<section class="sec" id="after-you-sign"><div class="wrap"><div class="two"><div><h2 class="title">We stay involved.</h2><p class="lede">For contracts arranged through AmpLink, we are your point of contact on results for as long as we receive program revenue from the site. The service is free to you; our provider fees pay for it.</p></div><div><p class="vhead">Each year you get a short verification report, where your provider shares the data:</p><ul class="vlist"><li>Savings delivered, compared with your contract</li><li>Demand response payments, checked against what was promised</li><li>Battery capacity, checked against the warranty</li><li>Tariff and program changes that affect you</li><li>New options at other sites you own</li></ul><p class="muted">We help with warranty and payment questions. When your contract ends, we run the decision on what comes next: buyout, replacement or renewal. We do not re-run the bidding against a provider you have signed with while your contract is in force. Where a program pays ongoing revenue, our pay from the provider may include a share of it, and we tell you before you sign.</p></div></div></div></section>
 <section class="sec" id="background"><div class="wrap"><h2 class="title">Our background.</h2><div class="ab">
 
 <div class="two">

@@ -359,7 +359,7 @@ body,.pg{background-image:radial-gradient(rgba(255,255,255,.085) 1px,transparent
 
 <section class="sec"><div class="wrap side">
 <div>
-<form id="cf" novalidate>
+<form id="cf" novalidate><input type="hidden" name="referral" value="">
 <input type="hidden" name="form" value="contact">
 <p class="fstep first"><span>1</span>About you</p>
 <div><label for="type">I am a</label><select id="type" name="type"><option>Business / facility owner</option><option>Battery manufacturer / battery company</option><option>CSP / developer</option><option>Channel partner (association, contractor, ESCO or chain)</option><option>Other</option></select></div>
@@ -489,13 +489,15 @@ var radios=form.querySelectorAll('input[name="dataMethod"]');
 for(var r=0;r<radios.length;r++)radios[r].addEventListener('change',function(){st.hidden=true;sync()});
 $('interest').addEventListener('change',function(){st.hidden=true;sync()});
 sync();
+/* Referral partner links: contact.html?ref=partner-name */
+(function(){try{var r=new URLSearchParams(location.search).get('ref'),e=form.querySelector('[name="referral"]');if(r&&e)e.value=r.replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);}catch(x){}})();
 /* Forminit field names: fi-<block>-<name>. See forminit.com/docs */
 function toFI(){
   var o=new FormData(),g=function(k){var el=form.querySelector('[name="'+k+'"]');return el&&el.value?el.value.trim():''};
   var n=g('name').split(/\s+/);o.append('fi-sender-firstName',n[0]);if(n.length>1)o.append('fi-sender-lastName',n.slice(1).join(' '));
   o.append('fi-sender-email',g('email'));
   if(g('phone'))o.append('fi-sender-phone',g('phone'));
-  ['company','state','type','message','form'].forEach(function(k){if(g(k))o.append('fi-text-'+k,g(k))});
+  ['company','state','type','message','form','referral'].forEach(function(k){if(g(k))o.append('fi-text-'+k,g(k))});
   if(isFac()){
     var ut=method()==='utility';
     ['utility','facilityType','peakKw','interest'].forEach(function(k){if(g(k))o.append('fi-text-'+k,g(k))});
